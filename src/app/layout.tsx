@@ -1,10 +1,26 @@
 import type { Metadata } from "next";
-import Header from "@/components/sites/mypham/Header";
-import Footer from "@/components/sites/mypham/Footer";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-export const metadata: Metadata = { title: { default: "NAD Technologies", template: "%s | NAD Technologies" }, description: "Gia công và phát triển mỹ phẩm cùng NAD Technologies." };
+export const metadata: Metadata = { title: "NAD Technologies", icons: "/favicon.ico" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="vi" suppressHydrationWarning><head><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet" /></head><body suppressHydrationWarning className="font-sans"><Header /><main>{children}</main><Footer /></body></html>;
+  return (
+    <html lang="vi" className="js" suppressHydrationWarning>
+      <head>
+        {site.css.map((href) => (
+          <link key={href} rel="stylesheet" href={href} precedence="default" />
+        ))}
+      </head>
+      <body suppressHydrationWarning>
+        <script src="/demo-form.js" async />
+        <div id="wrapper" suppressHydrationWarning>
+          <div suppressHydrationWarning style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: site.header }} />
+          {children}
+          <div suppressHydrationWarning style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: site.footer }} />
+        </div>
+        <div suppressHydrationWarning style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: site.extras + site.scripts }} />
+      </body>
+    </html>
+  );
 }
